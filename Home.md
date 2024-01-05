@@ -10,12 +10,16 @@ For these reasons, the way you retrieve data into Power Apps will be different! 
 Power Apps converts these functions to OData queries but it, unfortunately, does not take advantage of its full power. The idea is to generate it ourselves.
 
 ## Tutorial
-- Add a button to the page and copy the code below to its OnSelect property
-- Add a gallery to the page and add `colTickets` to its Items property
-
-
+- Get the initial sample code from [here](https://github.com/adedaporh/sp_delegation_solution/blob/main/Examples/Sample.txt)
+- Start a new app in a solution with the SearchFlow
+- Add the SearchFlow to the app
+- Add a button to the screen and update the OnSelect property with the code in the sample file
+- Add a gallery to the screen and update the Items property with the code in the sample file
 
 So let's look at some examples of some common patterns and how they can be re-interpreted to a dynamic OData query.
 
 Let's start with some delegable queries:
-## Example 1:
+## Example 1: No Query
+
+Normal variant: `TicketingSystem_ServiceTickets`
+Solution variant: 

@@ -9,6 +9,11 @@ For these reasons, the way you retrieve data into Power Apps will be different! 
 
 Power Apps converts these functions to OData queries but it, unfortunately, does not take advantage of its full power. The idea is to generate it ourselves.
 
+## Tutorial
+- Add a button to the page and copy the code below to its OnSelect property
+- Add a gallery to the page and add `colTickets` to its Items property
+
+
 
 So let's look at some examples of some common patterns and how they can be re-interpreted to a dynamic OData query.
 

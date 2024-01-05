@@ -19,7 +19,13 @@ Power Apps converts these functions to OData queries but it, unfortunately, does
 So let's look at some examples of some common patterns and how they can be re-interpreted to a dynamic OData query.
 
 Let's start with some delegable queries:
-## Example 1: No Query
+### Example 1: No Query
+- Normal variant: `TicketingSystem_ServiceTickets`
+- Solution variant: 
+![Example1](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/fd6ad598-d4a5-4d18-879d-a1011acc4fcf)
+### Example 2: Basic Filter
+- Normal variant: `Filter(TicketingSystem_ServiceTickets, ServiceType.Value = "Problem")`
+- Solution variant: 
+![Example2](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/58396244-5193-4f75-8f8b-3ffb69e30100)
 
-Normal variant: `TicketingSystem_ServiceTickets`
-Solution variant: 
+

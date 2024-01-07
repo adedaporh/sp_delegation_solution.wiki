@@ -20,7 +20,9 @@ Power Apps converts these functions to OData queries but it, unfortunately, does
 So let's look at some examples of some common patterns and how they can be re-interpreted to a dynamic OData query.
 
 Let's start with some delegable queries:
->[!Note] All column references are the internal names
+> [!NOTE] 
+> All column references are the internal names
+
 ### Example 1: No Query
 - Normal variant: `TicketingSystem_ServiceTickets`
 - Solution variant: 

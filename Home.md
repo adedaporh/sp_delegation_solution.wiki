@@ -27,5 +27,8 @@ Let's start with some delegable queries:
 - Normal variant: `Filter(TicketingSystem_ServiceTickets, ServiceType.Value = "Problem")`
 - Solution variant: 
 ![Example2](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/58396244-5193-4f75-8f8b-3ffb69e30100)
-
+### Example 3: Multiple conditions
+- Normal variant: `Filter(TicketingSystem_ServiceTickets, ServiceType.Value = "Problem", ServiceCategory.Value = "Networking")`
+- Solution variant: 
+![Example3](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/3b74bb3e-4638-4ca7-989b-483ce8132baf)
 

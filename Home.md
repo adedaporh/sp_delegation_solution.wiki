@@ -46,6 +46,10 @@ There is no OOB way to limit the columns returned in Power Apps with SharePoint 
 - Normal variant: `ShowColumns(Filter(TicketingSystem_ServiceTickets,Or(ServiceType.Value=cmbServiceType.Selected.Value,cmbServiceType.Selected.Value=Blank()),ServiceCategory.Value="Networking"),"ID","ServiceType","TicketID")`
 - Solution variant: 
 ![Example5](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/bb8041e3-5076-4570-b4fd-31b0c6f9e732)
+### Example 6: Selecting complex column types
+- Normal variant: `ShowColumns(Filter(TicketingSystem_ServiceTickets,Or(ServiceType.Value=cmbServiceType.Selected.Value,cmbServiceType.Selected.Value=Blank()),ServiceCategory.Value="Networking"),"ID","ServiceType","TicketID","Author","TeamToImplement")`
+- Solution variant:
+![Example6](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/eb5b12ec-8900-485d-850c-be4fbdd5ffa5) 
 
 
 

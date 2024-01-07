@@ -11,14 +11,16 @@ Power Apps converts these functions to OData queries but it, unfortunately, does
 
 ## Tutorial
 - Get the initial sample code from [here](https://github.com/adedaporh/sp_delegation_solution/blob/main/Examples/Sample.txt)
-- Start a new app in a solution with the SearchFlow
+- Start a new app the demo solution
 - Add the SearchFlow to the app
 - Add a button to the screen and update the OnSelect property with the code in the sample file
-- Add a gallery to the screen and update the Items property with the code in the sample file
+- Add a gallery to the screen and update the Items property with the code in the sample file'
+- Add the TicketingSystem_ServiceTickets and TicketingSystem_Teams data sources to the app.
 
 So let's look at some examples of some common patterns and how they can be re-interpreted to a dynamic OData query.
 
 Let's start with some delegable queries:
+>[!Note] All column references are the internal names
 ### Example 1: No Query
 - Normal variant: `TicketingSystem_ServiceTickets`
 - Solution variant: 
@@ -31,4 +33,18 @@ Let's start with some delegable queries:
 - Normal variant: `Filter(TicketingSystem_ServiceTickets, ServiceType.Value = "Problem", ServiceCategory.Value = "Networking")`
 - Solution variant: 
 ![Example3](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/3b74bb3e-4638-4ca7-989b-483ce8132baf)
+### Example 4: Filtering with a control
+- Normal variant: `Filter(TicketingSystem_ServiceTickets, Or(ServiceType.Value = cmbServiceType.Selected.Value,cmbServiceType.Selected.Value = Blank()), ServiceCategory.Value = "Networking")`
+- Solution variant: 
+![Example4](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/7b3c110c-681a-4841-b9f3-0a272d122d6f)
+### Example 5: Limiting returned columns
+From the previous examples, it is clear that the solution versions of the queries are more verbose, and therefore, the normal expressions are easier to write. So why are the solution versions better for your large data sets? Well, this is the very first benefit: you can limit the number of columns returned. Typically, delegation and performance are discussed in terms of the rows of data retrieved but in some cases, the number of columns to be returned is just as important because it contributes to the size of the returned data set especially for wide lists.
+
+There is no OOB way to limit the columns returned in Power Apps with SharePoint as the data source. Note that `ShowColumns` is not delegable
+- Normal variant: `ShowColumns(Filter(TicketingSystem_ServiceTickets,Or(ServiceType.Value=cmbServiceType.Selected.Value,cmbServiceType.Selected.Value=Blank()),ServiceCategory.Value="Networking"),"ID","ServiceType","TicketID")`
+- Solution variant: 
+![Example5](https://github.com/adedaporh/sp_delegation_solution/assets/33579016/bb8041e3-5076-4570-b4fd-31b0c6f9e732)
+
+
+
 
